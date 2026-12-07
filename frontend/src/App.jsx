@@ -1,121 +1,81 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main className="app-container">
+
+      {/* Header */}
+      <header className="hero-section">
+        <div className="microphone-icon">🎙️</div>
+
+        <h1>Text to Speech</h1>
+
+        <p>Convert your text into natural-sounding speech</p>
+      </header>
+
+      {/* Text Input Section */}
+      <section className="input-card">
+
+        <h2>✏️ Enter Your Text</h2>
+
+        <textarea
+          placeholder="Type or paste your text here..."
+        />
+
+        <div className="text-info">
+          <span>▣ 0 / 500 characters</span>
+          <span>│</span>
+          <span>▤ 0 words</span>
+
+          <button type="button">🗑 Clear Text</button>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+
+        {/* Selection Section */}
+        <div className="selection-container">
+
+          <div className="selection-group">
+            <h2>🌐 Select Language</h2>
+
+            <select defaultValue="English">
+              <option>English</option>
+            </select>
+          </div>
+
+          <div className="selection-group">
+            <h2>🔊 Select Voice</h2>
+
+            <select defaultValue="Rachel (Female)">
+              <option>Rachel (Female)</option>
+            </select>
+          </div>
+
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+
+        <button className="generate-button" type="button">
+          ▶ Generate Speech
         </button>
+
       </section>
 
-      <div className="ticks"></div>
+      {/* Generated Audio Section */}
+      <section className="audio-card">
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <h2>🔊 Generated Audio</h2>
+
+        <audio controls />
+
+        <button className="download-button" type="button">
+          ↓ Download Audio
+        </button>
+
+        <div className="message-box">
+          ℹ️ Please enter text to generate speech.
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
+
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   )
 }
 
