@@ -1,7 +1,9 @@
 
+import { useState } from 'react'
 import './App.css'
 
 function App() {
+  const [text, setText] = useState('')
   return (
     <main className="app-container">
 
@@ -20,8 +22,10 @@ function App() {
         <h2>✏️ Enter Your Text</h2>
 
         <textarea
-          placeholder="Type or paste your text here..."
-        />
+  placeholder="Type or paste your text here..."
+  value={text}
+  onChange={(e) => setText(e.target.value)}
+/>
 
         <div className="text-info">
           <span>▣ 0 / 500 characters</span>
