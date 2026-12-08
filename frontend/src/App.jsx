@@ -4,6 +4,18 @@ import './App.css'
 
 function App() {
   const [text, setText] = useState('')
+  const [message, setMessage] = useState('')
+  const [language, setLanguage] = useState('en')
+  const [voice, setVoice] = useState('Rachel')
+
+const handleGenerate = () => {
+  if (text.trim() === '') {
+    setMessage('Please enter some text to generate speech.')
+    return
+  }
+
+  setMessage('')
+}
   return (
     <main className="app-container">
 
@@ -24,15 +36,24 @@ function App() {
         <textarea
   placeholder="Type or paste your text here..."
   value={text}
-  onChange={(e) => setText(e.target.value)}
+  onChange={(e) => {
+  if (e.target.value.length <= 500) {
+    setText(e.target.value)
+  }
+}}
+maxLength={500}
 />
 
         <div className="text-info">
-          <span>▣ 0 / 500 characters</span>
+          <span>▣ {text.length} / 500 characters</span>
           <span>│</span>
-          <span>▤ 0 words</span>
+          <span>
+  ▤ {text.trim() === '' ? 0 : text.trim().split(/\s+/).length} words
+</span>
 
-          <button type="button">🗑 Clear Text</button>
+          <button type="button" onClick={() => setText('')}>
+  🗑 Clear Text
+</button>
         </div>
 
         {/* Selection Section */}
@@ -41,9 +62,15 @@ function App() {
           <div className="selection-group">
             <h2>🌐 Select Language</h2>
 
-            <select defaultValue="English">
-              <option>English</option>
-            </select>
+            <select value={language} onChange={(e) => setLanguage(e.target.value)}>
+  <option value="en">English</option>
+  <option value="hi">Hindi</option>
+  <option value="gu">Gujarati</option>
+  <option value="mr">Marathi</option>
+  <option value="es">Spanish</option>
+  <option value="fr">French</option>
+  <option value="de">German</option>
+</select>
           </div>
 
           <div className="selection-group">
@@ -56,9 +83,19 @@ function App() {
 
         </div>
 
-        <button className="generate-button" type="button">
-          ▶ Generate Speech
-        </button>
+        <button
+  className="generate-button"
+  type="button"
+  onClick={handleGenerate}
+>
+  ▶ Generate Speech
+</button>
+
+        {message && (
+  <div className="message-box">
+    ⚠️ {message}
+  </div>
+)}
 
       </section>
 
@@ -72,10 +109,6 @@ function App() {
         <button className="download-button" type="button">
           ↓ Download Audio
         </button>
-
-        <div className="message-box">
-          ℹ️ Please enter text to generate speech.
-        </div>
 
       </section>
 
