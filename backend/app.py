@@ -1,6 +1,11 @@
 
+import os
+from dotenv import load_dotenv
 from flask import Flask, jsonify
-from routes.tts_routes import tts_bp
+from backend.routes.tts_routes import tts_bp
+
+# Load environment variables from the root .env file
+load_dotenv()
 
 app = Flask(__name__)
 

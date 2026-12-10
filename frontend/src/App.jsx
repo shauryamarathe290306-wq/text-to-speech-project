@@ -1,40 +1,90 @@
 
 import { useState, useEffect } from 'react'
-import { getHealth } from './services/api'
+import { getHealth, getVoices, generateSpeech } from './services/api'
 import './App.css'
 
 function App() {
   const [text, setText] = useState('')
   const [message, setMessage] = useState('')
   const [language, setLanguage] = useState('en')
-  const [voice, setVoice] = useState('Rachel')
+  const [voice, setVoice] = useState('')
+  const [voices, setVoices] = useState([])
+  const [voicesLoading, setVoicesLoading] = useState(true)
   const [backendStatus, setBackendStatus] = useState('Checking backend...')
+  const [generating, setGenerating] = useState(false)
 
-useEffect(() => {
-  const checkBackend = async () => {
-    try {
-      const data = await getHealth()
+  // Check backend connection
+  useEffect(() => {
+    const checkBackend = async () => {
+      try {
+        const data = await getHealth()
 
-      if (data.status === 'ok') {
-        setBackendStatus('Connected to backend')
-      } else {
-        setBackendStatus('Unexpected backend response')
+        if (data.status === 'ok') {
+          setBackendStatus('Connected to backend')
+        } else {
+          setBackendStatus('Unexpected backend response')
+        }
+      } catch (error) {
+        setBackendStatus('Backend connection failed')
       }
-    } catch (error) {
-      setBackendStatus('Backend connection failed')
     }
-  }
 
-  checkBackend()
-}, [])
+    checkBackend()
+  }, [])
 
-  const handleGenerate = () => {
+  // Fetch available ElevenLabs voices
+  useEffect(() => {
+    const fetchVoices = async () => {
+      try {
+        const data = await getVoices()
+
+        if (data.success && data.voices.length > 0) {
+          setVoices(data.voices)
+          setVoice(data.voices[0].voice_id)
+        } else {
+          setMessage('No voices are currently available.')
+        }
+      } catch (error) {
+        setMessage('Unable to load available voices.')
+      } finally {
+        setVoicesLoading(false)
+      }
+    }
+
+    fetchVoices()
+  }, [])
+
+  // Generate speech button
+  const handleGenerate = async () => {
     if (text.trim() === '') {
       setMessage('Please enter some text to generate speech.')
       return
     }
 
-    setMessage('')
+    if (!voice) {
+      setMessage('Please select a voice.')
+      return
+    }
+
+    try {
+      setGenerating(true)
+      setMessage('Sending request to backend...')
+
+      const data = await generateSpeech(text, language, voice)
+
+      console.log('Backend Response:', data)
+
+      if (data.success) {
+        setMessage('Backend received your text successfully!')
+      } else {
+        setMessage('Backend could not process your request.')
+      }
+    } catch (error) {
+      console.error('Backend Error:', error)
+      setMessage('Unable to connect to backend.')
+    } finally {
+      setGenerating(false)
+    }
   }
 
   return (
@@ -49,10 +99,12 @@ useEffect(() => {
         <p>Convert your text into natural-sounding speech</p>
       </header>
 
-      {/* Text Input Section */}
+      {/* Backend Status */}
       <p className="backend-status">
-  {backendStatus}
-</p>
+        {backendStatus}
+      </p>
+
+      {/* Text Input Section */}
       <section className="input-card">
 
         <h2>✏️ Enter Your Text</h2>
@@ -114,8 +166,17 @@ useEffect(() => {
             <select
               value={voice}
               onChange={(e) => setVoice(e.target.value)}
+              disabled={voicesLoading || voices.length === 0}
             >
-              <option value="Rachel">Rachel (Female)</option>
+              {voicesLoading ? (
+                <option value="">Loading voices...</option>
+              ) : (
+                voices.map((item) => (
+                  <option key={item.voice_id} value={item.voice_id}>
+                    {item.name}
+                  </option>
+                ))
+              )}
             </select>
           </div>
 
@@ -126,14 +187,15 @@ useEffect(() => {
           className="generate-button"
           type="button"
           onClick={handleGenerate}
+          disabled={generating || voicesLoading}
         >
-          ▶ Generate Speech
+          {generating ? '⏳ Sending Request...' : '▶ Generate Speech'}
         </button>
 
-        {/* Error Message */}
+        {/* Error and Success Message */}
         {message && (
           <div className="message-box">
-            ⚠️ {message}
+            {message}
           </div>
         )}
 
