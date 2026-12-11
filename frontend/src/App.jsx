@@ -12,6 +12,7 @@ function App() {
   const [voicesLoading, setVoicesLoading] = useState(true)
   const [backendStatus, setBackendStatus] = useState('Checking backend...')
   const [generating, setGenerating] = useState(false)
+  const [audioUrl, setAudioUrl] = useState('')
 
   // Check backend connection
   useEffect(() => {
@@ -73,12 +74,12 @@ function App() {
       const data = await generateSpeech(text, language, voice)
 
       console.log('Backend Response:', data)
-
-      if (data.success) {
-        setMessage('Backend received your text successfully!')
-      } else {
-        setMessage('Backend could not process your request.')
-      }
+if (data.success) {
+  setAudioUrl(`http://127.0.0.1:5000${data.audio_url}`)
+  setMessage('Speech generated successfully!')
+} else {
+  setMessage('Backend could not process your request.')
+}
     } catch (error) {
       console.error('Backend Error:', error)
       setMessage('Unable to connect to backend.')
@@ -206,16 +207,21 @@ function App() {
 
         <h2>🔊 Generated Audio</h2>
 
-        <audio controls />
+        <audio controls src={audioUrl}>
+  Your browser does not support the audio element.
+</audio>
 
-        <button
-          className="download-button"
-          type="button"
-          disabled
-        >
-          ↓ Download Audio
-        </button>
-
+        <a
+  className="download-button"
+  href={audioUrl}
+  download="generated-speech.mp3"
+  style={{
+    pointerEvents: audioUrl ? 'auto' : 'none',
+    opacity: audioUrl ? 1 : 0.5,
+  }}
+>
+  ↓ Download Audio
+</a>
       </section>
 
     </main>
