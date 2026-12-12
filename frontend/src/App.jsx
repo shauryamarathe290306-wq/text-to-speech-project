@@ -75,7 +75,7 @@ function App() {
 
       console.log('Backend Response:', data)
 if (data.success) {
-  setAudioUrl(`${import.meta.env.VITE_API_BASE_URL || ''}${data.audio_url}`)
+setAudioUrl(`${(import.meta.env.VITE_API_BASE_URL || '').replace(/\/api$/, '')}${data.audio_url}`)
   setMessage('Speech generated successfully!')
 } else {
   setMessage('Backend could not process your request.')
