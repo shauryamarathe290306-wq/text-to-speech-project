@@ -244,7 +244,13 @@ The application uses the following environment variables:
 - Add user authentication.
 - Maintain a history of generated audio files.
 
-## 11. Author
+## 11 Project Demonstration Video
+
+Watch the Text-to-Speech Application demonstration:
+
+[Click here to watch the project demo] : https://drive.google.com/file/d/1fSL_JQQmWHhL1B757cdwphujHaSs4VvN/view?usp=sharing
+
+## 12. Author
 
 **Shaurya Marathe**
 
